@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+  <h1>Class Attendance</h1>
+
+  <p class="meta">
+    Class: <b>Class 9 – B</b> &nbsp;|&nbsp;
+    Date: <input type="date" class="date">
+  </p>
+
+  <form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Roll</th>
+          <th>Student name</th>
+          <th>Present</th>
+          <th>Absent</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td>1</td><td class="who">Siddhartha Dutta</td>
+          <td><input type="radio" name="s1" id="p1"><label class="p" for="p1">P</label></td>
+          <td><input type="radio" name="s1" id="a1"><label class="a" for="a1">A</label></td>
+        </tr>
+
+        <tr>
+          <td>2</td><td class="who">Kritiduyity Das</td>
+          <td><input type="radio" name="s2" id="p2"><label class="p" for="p2">P</label></td>
+          <td><input type="radio" name="s2" id="a2"><label class="a" for="a2">A</label></td>
+        </tr>
+
+        <tr>
+          <td>3</td><td class="who">Ayan Kumar Paira</td>
+          <td><input type="radio" name="s3" id="p3"><label class="p" for="p3">P</label></td>
+          <td><input type="radio" name="s3" id="a3"><label class="a" for="a3">A</label></td>
+        </tr>
+
+        <tr>
+          <td>4</td><td class="who">Swastik Mandal</td>
+          <td><input type="radio" name="s4" id="p4"><label class="p" for="p4">P</label></td>
+          <td><input type="radio" name="s4" id="a4"><label class="a" for="a4">A</label></td>
+        </tr>
+
+        <tr>
+          <td>5</td><td class="who">Sayan Pal</td>
+          <td><input type="radio" name="s5" id="p5"><label class="p" for="p5">P</label></td>
+          <td><input type="radio" name="s5" id="a5"><label class="a" for="a5">A</label></td>
+        </tr>
+
+        <tr>
+          <td>6</td><td class="who">Manas Das</td>
+          <td><input type="radio" name="s6" id="p6"><label class="p" for="p6">P</label></td>
+          <td><input type="radio" name="s6" id="a6"><label class="a" for="a6">A</label></td>
+        </tr>
+
+        <tr>
+          <td>7</td><td class="who">Somdev Paul</td>
+          <td><input type="radio" name="s7" id="p7"><label class="p" for="p7">P</label></td>
+          <td><input type="radio" name="s7" id="a7"><label class="a" for="a7">A</label></td>
+        </tr>
+
+        <tr>
+          <td>8</td><td class="who">Amaresh Shit</td>
+          <td><input type="radio" name="s8" id="p8"><label class="p" for="p8">P</label></td>
+          <td><input type="radio" name="s8" id="a8"><label class="a" for="a8">A</label></td>
+        </tr>
+
+        <tr>
+          <td>9</td><td class="who">Sukriti Maity</td>
+          <td><input type="radio" name="s9" id="p9"><label class="p" for="p9">P</label></td>
+          <td><input type="radio" name="s9" id="a9"><label class="a" for="a9">A</label></td>
+        </tr>
+
+        <tr>
+          <td>10</td><td class="who">Gourab Patra</td>
+          <td><input type="radio" name="s10" id="p10"><label class="p" for="p10">P</label></td>
+          <td><input type="radio" name="s10" id="a10"><label class="a" for="a10">A</label></td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <div class="count">
+      <span class="tot">Total</span>
+      <span class="pre">Present</span>
+      <span class="abs">Absent</span>
+      <span class="pen">Not marked</span>
+    </div>
+
+    <button type="reset" class="refresh">↻ Refresh / Start new attendance</button>
+
+  </form>
+
+  <p class="note">Tap P or A for each student.</p>
+</div>
+
+</body>
+</html>

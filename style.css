@@ -1,0 +1,169 @@
+/* ---------- colours ---------- */
+:root {
+  --bg: #f3ecdd;
+  --paper: #fffdf6;
+  --ink: #2e2a24;
+  --muted: #8a8272;
+  --line: #d9cfb8;
+  --green: #3f7d4e;
+  --red: #b5483a;
+  --accent: #2f5d8a;
+}
+
+/* automatic dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1b17;
+    --paper: #26231e;
+    --ink: #eee7d6;
+    --muted: #9b937f;
+    --line: #3a352c;
+    --green: #6fb582;
+    --red: #e07a6b;
+    --accent: #7fb0df;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- the page (register sheet) ---------- */
+.page {
+  counter-reset: total present absent pending;   /* starts the counting */
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 2px 3px 0 var(--line);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-family: "Segoe Script", "Comic Sans MS", cursive;
+  font-size: 2.2rem;
+}
+
+.meta { margin: 0 0 16px; color: var(--muted); }
+.meta b { color: var(--ink); }
+
+.date {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ---------- table ---------- */
+table { width: 100%; border-collapse: collapse; }
+
+th {
+  text-align: left;
+  padding: 8px;
+  font-size: 0.9rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+td { padding: 8px; border-bottom: 1px dashed var(--line); }
+
+tbody tr:nth-child(even) { background: rgba(120, 100, 60, 0.06); }
+tbody tr:hover           { background: rgba(120, 100, 60, 0.13); }
+
+th:nth-child(1), td:nth-child(1) { width: 52px; color: var(--muted); }
+th:nth-child(3), td:nth-child(3),
+th:nth-child(4), td:nth-child(4) { text-align: center; width: 80px; }
+
+/* ---------- P / A buttons ---------- */
+/* hide the real radio circles, style the labels instead */
+input[type="radio"] { position: absolute; opacity: 0; }
+
+label {
+  display: inline-block;
+  width: 36px;
+  padding: 5px 0;
+  text-align: center;
+  border: 1px solid var(--muted);
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+label.p:hover { border-color: var(--green); color: var(--green); }
+label.a:hover { border-color: var(--red);   color: var(--red); }
+
+input:checked + label.p { background: var(--green); border-color: var(--green); color: #fff; }
+input:checked + label.a { background: var(--red);   border-color: var(--red);   color: #fff; }
+
+input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* name changes colour after marking */
+tr:has(input[id^="p"]:checked) .who { color: var(--green); }
+tr:has(input[id^="a"]:checked) .who { color: var(--red); text-decoration: line-through; }
+
+/* ---------- counting ---------- */
+tbody tr:has(input[id^="p"]:checked) { counter-increment: total present; }
+tbody tr:has(input[id^="a"]:checked) { counter-increment: total absent; }
+tbody tr:not(:has(input:checked))    { counter-increment: total pending; }
+
+.count {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.count span {
+  flex: 1;
+  min-width: 90px;
+  padding: 8px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.count span::after {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tot::after { content: counter(total); }
+.pre::after { content: counter(present); color: var(--green) !important; }
+.abs::after { content: counter(absent);  color: var(--red) !important; }
+.pen::after { content: counter(pending); }
+
+/* ---------- refresh button ---------- */
+.refresh {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+}
+.refresh:hover { background: var(--accent); color: var(--paper); }
+
+.note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+}
